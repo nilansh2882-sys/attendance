@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Analytics Dashboard | SIH 2025</title>
+    <meta name="description"
+        content="Transforming attendance data into actionable insights. An AI-powered attendance analytics dashboard for schools, colleges, and universities.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+                <span>AttendIQ</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="login.html" class="nav-cta">Login / Register</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge animate-on-scroll">
+                <i class="fas fa-trophy"></i> Smart India Hackathon 2025 &mdash; SIH25016
+            </div>
+            <h1 class="hero-title animate-on-scroll">
+                Attendance Analytics<br><span class="gradient-text">Dashboard</span>
+            </h1>
+            <p class="hero-subtitle animate-on-scroll">
+                Transforming attendance data into actionable insights.<br>
+                Predict absenteeism, empower educators, and drive student success.
+            </p>
+            <div class="hero-actions animate-on-scroll">
+                <a href="login.html" class="btn btn-primary"><i class="fas fa-chart-bar"></i> View Dashboard</a>
+                <a href="#features" class="btn btn-outline"><i class="fas fa-sparkles"></i> Explore Features</a>
+            </div>
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label">Institutions</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span><span class="stat-suffix">K+</span>
+                    <span class="stat-label">Students Tracked</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <a href="#about"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">About the Project</span>
+                <h2 class="section-title">Tackling Absenteeism with <span class="gradient-text">Data Analytics</span>
+                </h2>
+                <p class="section-desc">Our system leverages cutting-edge machine learning and data visualization to
+                    transform raw attendance records into predictive, actionable intelligence — enabling institutions to
+                    intervene early and improve student outcomes.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card animate-on-scroll">
+                    <div class="about-card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Problem Statement</h3>
+                    <p>Student absenteeism is a leading predictor of academic failure. Traditional tracking methods are
+                        reactive — by the time patterns are noticed, students have already fallen behind.</p>
+                </div>
+                <div class="about-card animate-on-scroll">
+                    <div class="about-card-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Our Solution</h3>
+                    <p>A real-time analytics platform that monitors attendance patterns, predicts at-risk students using
+                        ML models, and recommends timely interventions to administrators and teachers.</p>
+                </div>
+                <div class="about-card animate-on-scroll">
+                    <div class="about-card-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Impact & Vision</h3>
+                    <p>Reduce dropout rates by up to 30%, improve overall attendance by 15%, and give educators
+                        data-driven tools to support every student's journey to success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Key Features</span>
+                <h2 class="section-title">Powerful Tools for <span class="gradient-text">Smarter Insights</span></h2>
+                <p class="section-desc">Everything you need to monitor, analyze, and act on attendance data — all in one
+                    intuitive platform.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-chart-area"></i></div>
+                    <h3>Visual Analytics Dashboard</h3>
+                    <p>Interactive charts showing daily, weekly, and monthly attendance trends with drill-down
+                        capabilities.</p>
+                    <div class="feature-tag">Charts & Graphs</div>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3>Predictive Alerts</h3>
+                    <p>ML-powered early warning system that identifies at-risk students before attendance issues
+                        escalate.</p>
+                    <div class="feature-tag">Machine Learning</div>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-sitemap"></i></div>
+                    <h3>Drill-Down Insights</h3>
+                    <p>Navigate from institution-level overviews down to individual class and student-level analytics.
+                    </p>
+                    <div class="feature-tag">Multi-Level</div>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Automated Interventions</h3>
+                    <p>AI-generated recommendations for personalized actions based on attendance patterns and risk
+                        profiles.</p>
+                    <div class="feature-tag">AI Powered</div>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-file-export"></i></div>
+                    <h3>Report Generation</h3>
+                    <p>Export comprehensive attendance reports in PDF, Excel, and CSV formats with custom date ranges.
+                    </p>
+                    <div class="feature-tag">Export Ready</div>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Role-Based Access</h3>
+                    <p>Secure access control for admins, teachers, and management with customizable permission levels.
+                    </p>
+                    <div class="feature-tag">Security</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DASHBOARD PREVIEW ============ -->
+    <section class="section dashboard-preview" id="dashboard">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Live Preview</span>
+                <h2 class="section-title">Interactive <span class="gradient-text">Dashboard</span></h2>
+                <p class="section-desc">Explore real-time attendance analytics with intuitive visualizations and
+                    actionable data.</p>
+            </div>
+            <div class="dashboard-container animate-on-scroll">
+                <div class="dashboard-toolbar">
+                    <div class="toolbar-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="toolbar-title">AttendIQ Dashboard — Analytics Overview</div>
+                    <div class="toolbar-actions">
+                        <button class="toolbar-btn" data-period="week" onclick="switchPeriod('week')">Week</button>
+                        <button class="toolbar-btn active" data-period="month"
+                            onclick="switchPeriod('month')">Month</button>
+                        <button class="toolbar-btn" data-period="year" onclick="switchPeriod('year')">Year</button>
+                    </div>
+                </div>
+                <div class="dashboard-body">
+                    <!-- Metric Cards -->
+                    <div class="metric-row">
+                        <div class="metric-card">
+                            <div class="metric-icon" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value" data-target="2847">0</span>
+                                <span class="metric-label">Total Students</span>
+                            </div>
+                            <span class="metric-change positive"><i class="fas fa-arrow-up"></i> 12%</span>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value" data-target="89">0</span><span
+                                    class="metric-val-suffix">%</span>
+                                <span class="metric-label">Avg Attendance</span>
+                            </div>
+                            <span class="metric-change positive"><i class="fas fa-arrow-up"></i> 3.2%</span>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value" data-target="142">0</span>
+                                <span class="metric-label">At-Risk Students</span>
+                            </div>
+                            <span class="metric-change negative"><i class="fas fa-arrow-down"></i> 8%</span>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value" data-target="24">0</span>
+                                <span class="metric-label">Departments</span>
+                            </div>
+                            <span class="metric-change neutral"><i class="fas fa-minus"></i> 0%</span>
+                        </div>
+                    </div>
+                    <!-- Charts -->
+                    <div class="charts-row">
+                        <div class="chart-card chart-large">
+                            <div class="chart-header">
+                                <h4>Attendance Trends</h4>
+                                <span class="chart-badge">Line Chart</span>
+                            </div>
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Department Wise</h4>
+                                <span class="chart-badge">Bar Chart</span>
+                            </div>
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="charts-row">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Weekly Heatmap</h4>
+                                <span class="chart-badge">Heatmap</span>
+                            </div>
+                            <div id="heatmap" class="heatmap-container"></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Attendance Distribution</h4>
+                                <span class="chart-badge">Doughnut</span>
+                            </div>
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Process</span>
+                <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+                <p class="section-desc">From raw attendance data to actionable insights — a seamless pipeline powered by
+                    AI.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Collection</h3>
+                    <p>Aggregate attendance records from biometric systems, RFID scanners, or manual entry portals.</p>
+                </div>
+                <div class="process-connector animate-on-scroll"><i class="fas fa-arrow-right"></i></div>
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Processing</h3>
+                    <p>Clean, normalize, and structure data for analysis — handling missing entries and duplicates.</p>
+                </div>
+                <div class="process-connector animate-on-scroll"><i class="fas fa-arrow-right"></i></div>
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3>Analysis</h3>
+                    <p>Generate statistical insights with trend analysis, pattern recognition, and anomaly detection.
+                    </p>
+                </div>
+                <div class="process-connector animate-on-scroll"><i class="fas fa-arrow-right"></i></div>
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Prediction</h3>
+                    <p>Machine learning models forecast future attendance and flag at-risk students proactively.</p>
+                </div>
+                <div class="process-connector animate-on-scroll"><i class="fas fa-arrow-right"></i></div>
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">05</div>
+                    <div class="step-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Action</h3>
+                    <p>Automated alerts and tailored intervention recommendations delivered to stakeholders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section class="section tech-stack" id="tech-stack">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Technology</span>
+                <h2 class="section-title">Our <span class="gradient-text">Tech Stack</span></h2>
+                <p class="section-desc">Built with industry-standard technologies for reliability, scalability, and
+                    performance.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-category animate-on-scroll">
+                    <div class="tech-cat-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Frontend</h3>
+                    </div>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fab fa-react"></i>
+                            <span>React.js</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fab fa-html5"></i>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fab fa-css3-alt"></i>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category animate-on-scroll">
+                    <div class="tech-cat-header">
+                        <i class="fas fa-server"></i>
+                        <h3>Backend</h3>
+                    </div>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fab fa-python"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-pepper-hot"></i>
+                            <span>Flask</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-plug"></i>
+                            <span>REST API</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-lock"></i>
+                            <span>JWT Auth</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category animate-on-scroll">
+                    <div class="tech-cat-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Machine Learning</h3>
+                    </div>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fas fa-cogs"></i>
+                            <span>Scikit-learn</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-language"></i>
+                            <span>NLP</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Pandas</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-square-root-variable"></i>
+                            <span>NumPy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category animate-on-scroll">
+                    <div class="tech-cat-header">
+                        <i class="fas fa-database"></i>
+                        <h3>Database</h3>
+                    </div>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fas fa-database"></i>
+                            <span>MySQL</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>MongoDB</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-memory"></i>
+                            <span>Redis</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-cloud"></i>
+                            <span>AWS S3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ USE CASES ============ -->
+    <section class="section use-cases" id="use-cases">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Applications</span>
+                <h2 class="section-title">Who Can <span class="gradient-text">Benefit</span></h2>
+                <p class="section-desc">Designed for diverse educational institutions and stakeholders across the
+                    learning ecosystem.</p>
+            </div>
+            <div class="usecase-grid">
+                <div class="usecase-card animate-on-scroll">
+                    <div class="usecase-icon"><i class="fas fa-school"></i></div>
+                    <h3>Schools</h3>
+                    <p>Track student attendance patterns, identify chronic absentees early, and engage parents
+                        proactively.</p>
+                    <ul class="usecase-list">
+                        <li><i class="fas fa-check"></i> Daily attendance monitoring</li>
+                        <li><i class="fas fa-check"></i> Parent notification system</li>
+                        <li><i class="fas fa-check"></i> Class-level analytics</li>
+                    </ul>
+                </div>
+                <div class="usecase-card animate-on-scroll">
+                    <div class="usecase-icon"><i class="fas fa-university"></i></div>
+                    <h3>Colleges & Universities</h3>
+                    <p>Manage attendance across departments, predict dropout risks, and streamline academic compliance.
+                    </p>
+                    <ul class="usecase-list">
+                        <li><i class="fas fa-check"></i> Department-wise reports</li>
+                        <li><i class="fas fa-check"></i> Dropout prediction</li>
+                        <li><i class="fas fa-check"></i> Semester analytics</li>
+                    </ul>
+                </div>
+                <div class="usecase-card animate-on-scroll">
+                    <div class="usecase-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Administrators</h3>
+                    <p>Bird's-eye view of institutional attendance health with drill-down capabilities and compliance
+                        reports.</p>
+                    <ul class="usecase-list">
+                        <li><i class="fas fa-check"></i> Executive dashboards</li>
+                        <li><i class="fas fa-check"></i> Policy effectiveness tracking</li>
+                        <li><i class="fas fa-check"></i> Custom report builder</li>
+                    </ul>
+                </div>
+                <div class="usecase-card animate-on-scroll">
+                    <div class="usecase-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3>Teachers & Faculty</h3>
+                    <p>Quick access to class performance metrics, student risk profiles, and intervention
+                        recommendations.</p>
+                    <ul class="usecase-list">
+                        <li><i class="fas fa-check"></i> Real-time class view</li>
+                        <li><i class="fas fa-check"></i> Student risk alerts</li>
+                        <li><i class="fas fa-check"></i> Intervention suggestions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ TEAM ============ -->
+    <section class="section team" id="team">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Our Team</span>
+                <h2 class="section-title">Meet the <span class="gradient-text">Team</span></h2>
+                <p class="section-desc">A passionate group of developers and innovators building solutions for smarter
+                    education.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card animate-on-scroll">
+                    <div class="team-avatar"><i class="fas fa-user"></i></div>
+                    <h3>Team Member 1</h3>
+                    <span class="team-role">Team Leader</span>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="team-card animate-on-scroll">
+                    <div class="team-avatar"><i class="fas fa-user"></i></div>
+                    <h3>Team Member 2</h3>
+                    <span class="team-role">Frontend Developer</span>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="team-card animate-on-scroll">
+                    <div class="team-avatar"><i class="fas fa-user"></i></div>
+                    <h3>Team Member 3</h3>
+                    <span class="team-role">Backend Developer</span>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="team-card animate-on-scroll">
+                    <div class="team-avatar"><i class="fas fa-user"></i></div>
+                    <h3>Team Member 4</h3>
+                    <span class="team-role">ML Engineer</span>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="team-card animate-on-scroll">
+                    <div class="team-avatar"><i class="fas fa-user"></i></div>
+                    <h3>Team Member 5</h3>
+                    <span class="team-role">UI/UX Designer</span>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="team-card animate-on-scroll">
+                    <div class="team-avatar"><i class="fas fa-user"></i></div>
+                    <h3>Team Member 6</h3>
+                    <span class="team-role">Data Analyst</span>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="sih-badge animate-on-scroll">
+                <div class="sih-badge-content">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <strong>Smart India Hackathon 2025</strong>
+                        <span>Project ID: SIH25016</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="contact">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,60 1440,60 L1440,120 L0,120 Z"
+                    fill="currentColor" />
+            </svg>
+        </div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+                        <span>AttendIQ</span>
+                    </a>
+                    <p>Transforming attendance data into actionable insights for smarter educational outcomes.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:team@attendiq.edu"><i class="fas fa-envelope"></i> team@attendiq.edu</a>
+                        </li>
+                        <li><a href="#"><i class="fab fa-github"></i> github.com/attendiq</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> linkedin.com/attendiq</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AttendIQ — Smart India Hackathon. All rights reserved.</p>
+                <p class="footer-sih">SIH25016 &bull; Made with <i class="fas fa-heart"></i> in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

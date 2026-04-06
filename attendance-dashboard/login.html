@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — AttendIQ</title>
+    <meta name="description" content="Login or register to access the AttendIQ Attendance Analytics Dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Left Panel — Branding -->
+        <div class="login-brand">
+            <div class="brand-bg-shapes">
+                <div class="brand-shape s1"></div>
+                <div class="brand-shape s2"></div>
+                <div class="brand-shape s3"></div>
+            </div>
+            <div class="brand-content">
+                <a href="index.html" class="brand-logo">
+                    <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+                    <span>AttendIQ</span>
+                </a>
+                <h1>Welcome to the<br><span>Attendance Analytics</span><br>Dashboard</h1>
+                <p>Transforming attendance data into actionable insights for educators and students.</p>
+                <div class="brand-features">
+                    <div class="brand-feature"><i class="fas fa-chart-area"></i><span>Visual Analytics</span></div>
+                    <div class="brand-feature"><i class="fas fa-bell"></i><span>Smart Alerts</span></div>
+                    <div class="brand-feature"><i class="fas fa-shield-halved"></i><span>Secure Access</span></div>
+                </div>
+                <div class="brand-sih">
+                    <i class="fas fa-award"></i>
+                    <span>Smart India Hackathon 2025 — SIH25016</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel — Form -->
+        <div class="login-form-panel">
+            <div class="form-container">
+                <!-- Tab Switcher -->
+                <div class="form-tabs">
+                    <button class="form-tab active" data-tab="login" id="loginTab">Login</button>
+                    <button class="form-tab" data-tab="register" id="registerTab">Register</button>
+                    <div class="tab-indicator" id="tabIndicator"></div>
+                </div>
+
+                <!-- Error/Success Message -->
+                <div class="form-message" id="formMessage"></div>
+
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit" id="loginBtn">
+                        <span>Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form hidden" id="registerForm">
+                    <!-- Role Selector -->
+                    <div class="role-selector">
+                        <label class="role-option active" id="roleStudent">
+                            <input type="radio" name="role" value="student" checked>
+                            <div class="role-card">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>Student</span>
+                            </div>
+                        </label>
+                        <label class="role-option" id="roleTeacher">
+                            <input type="radio" name="role" value="teacher">
+                            <div class="role-card">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teacher</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regPassword" placeholder="Create a password" required minlength="4">
+                            <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regDepartment"><i class="fas fa-building"></i> Department</label>
+                        <select id="regDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                            <option value="IT">IT</option>
+                            <option value="EEE">EEE</option>
+                        </select>
+                    </div>
+
+                    <!-- Student-only fields -->
+                    <div id="studentFields">
+                        <div class="form-group">
+                            <label for="regRollNo"><i class="fas fa-id-card"></i> Roll Number</label>
+                            <input type="text" id="regRollNo" placeholder="e.g. CSE21001">
+                        </div>
+                    </div>
+
+                    <!-- Teacher-only fields -->
+                    <div id="teacherFields" class="hidden">
+                        <div class="form-group">
+                            <label for="regSubject"><i class="fas fa-book"></i> Subject</label>
+                            <input type="text" id="regSubject" placeholder="e.g. Data Structures">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="registerBtn">
+                        <span>Create Account</span>
+                        <i class="fas fa-user-plus"></i>
+                    </button>
+                </form>
+
+                <!-- Demo Accounts -->
+                <div class="demo-accounts">
+                    <p class="demo-title"><i class="fas fa-info-circle"></i> Demo Accounts</p>
+                    <div class="demo-cards">
+                        <button class="demo-card" onclick="fillDemo('teacher')">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <strong>Teacher</strong>
+                                <small>teacher@demo.com</small>
+                            </div>
+                        </button>
+                        <button class="demo-card" onclick="fillDemo('student')">
+                            <i class="fas fa-user-graduate"></i>
+                            <div>
+                                <strong>Student</strong>
+                                <small>student@demo.com</small>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // ===== Tab Switching =====
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const tabIndicator = document.getElementById('tabIndicator');
+        const formMessage = document.getElementById('formMessage');
+
+        function switchTab(tab) {
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabIndicator.style.left = '0';
+            } else {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabIndicator.style.left = '50%';
+            }
+            formMessage.className = 'form-message';
+            formMessage.textContent = '';
+        }
+
+        loginTab.addEventListener('click', () => switchTab('login'));
+        registerTab.addEventListener('click', () => switchTab('register'));
+
+        // ===== Role Toggle =====
+        const roleOptions = document.querySelectorAll('.role-option');
+        const studentFields = document.getElementById('studentFields');
+        const teacherFields = document.getElementById('teacherFields');
+
+        roleOptions.forEach(opt => {
+            opt.addEventListener('click', () => {
+                roleOptions.forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                const role = opt.querySelector('input').value;
+                studentFields.classList.toggle('hidden', role !== 'student');
+                teacherFields.classList.toggle('hidden', role !== 'teacher');
+            });
+        });
+
+        // ===== Login =====
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Show loading state
+            const btn = document.getElementById('loginBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            const result = await AttendIQ.Auth.login(email, password);
+            
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+
+            if (result.success) {
+                showMessage('Login successful! Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = result.user.role === 'teacher' ? 'teacher.html' : 'student.html';
+                }, 600);
+            } else {
+                showMessage(result.message || 'Login failed. Please check credentials.', 'error');
+            }
+        });
+
+        // ===== Register =====
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const userData = {
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                password: document.getElementById('regPassword').value,
+                role,
+                department: document.getElementById('regDepartment').value
+            };
+            if (role === 'student') {
+                userData.rollNo = document.getElementById('regRollNo').value;
+                userData.semester = 1;
+            } else {
+                userData.subject = document.getElementById('regSubject').value;
+            }
+
+            // Show loading state
+            const btn = document.getElementById('registerBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            const result = await AttendIQ.Auth.register(userData);
+            
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+
+            if (result.success) {
+                showMessage('Account created! Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = result.user.role === 'teacher' ? 'teacher.html' : 'student.html';
+                }, 600);
+            } else {
+                showMessage(result.message || 'Registration failed. Please try again.', 'error');
+            }
+        });
+
+        // ===== Helpers =====
+        function showMessage(text, type) {
+            formMessage.textContent = text;
+            formMessage.className = `form-message ${type}`;
+        }
+
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function fillDemo(role) {
+            switchTab('login');
+            if (role === 'teacher') {
+                document.getElementById('loginEmail').value = 'teacher@demo.com';
+                document.getElementById('loginPassword').value = 'demo123';
+            } else {
+                document.getElementById('loginEmail').value = 'student@demo.com';
+                document.getElementById('loginPassword').value = 'demo123';
+            }
+        }
+
+        // Redirect if already logged in
+        const session = AttendIQ.Auth.getSession();
+        if (session) {
+            window.location.href = session.role === 'teacher' ? 'teacher.html' : 'student.html';
+        }
+    </script>
+</body>
+</html>

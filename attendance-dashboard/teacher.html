@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard — AttendIQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-logo">
+                <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+                <span>AttendIQ</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="overview"><i class="fas fa-th-large"></i><span>Overview</span></a>
+            <a href="#" class="nav-item" data-section="attendance"><i class="fas fa-clipboard-check"></i><span>Mark Attendance</span></a>
+            <a href="#" class="nav-item" data-section="at-risk"><i class="fas fa-exclamation-triangle"></i><span>At-Risk Students</span></a>
+            <a href="#" class="nav-item" data-section="predictions"><i class="fas fa-brain"></i><span>ML Predictions</span></a>
+            <a href="#" class="nav-item" data-section="notifications"><i class="fas fa-bell"></i><span>Notifications</span></a>
+            <a href="#" class="nav-item" data-section="all-students"><i class="fas fa-users"></i><span>All Students</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="AttendIQ.Auth.logout()">
+                <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="topbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <div class="topbar-title" id="pageTitle">Overview</div>
+            <div class="topbar-right">
+                <div class="topbar-user" id="topbarUser">
+                    <div class="user-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName"></span>
+                        <span class="user-role">Teacher</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <!-- ===== OVERVIEW SECTION ===== -->
+            <section class="dashboard-section active" id="sec-overview">
+                <div class="overview-cards" id="overviewCards">
+                    <div class="ov-card">
+                        <div class="ov-icon blue"><i class="fas fa-users"></i></div>
+                        <div class="ov-info">
+                            <span class="ov-value" id="ovTotal">0</span>
+                            <span class="ov-label">Total Students</span>
+                        </div>
+                    </div>
+                    <div class="ov-card">
+                        <div class="ov-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="ov-info">
+                            <span class="ov-value" id="ovAvg">0%</span>
+                            <span class="ov-label">Avg Attendance</span>
+                        </div>
+                    </div>
+                    <div class="ov-card">
+                        <div class="ov-icon orange"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="ov-info">
+                            <span class="ov-value" id="ovRisk">0</span>
+                            <span class="ov-label">At-Risk (&lt;75%)</span>
+                        </div>
+                    </div>
+                    <div class="ov-card">
+                        <div class="ov-icon purple"><i class="fas fa-paper-plane"></i></div>
+                        <div class="ov-info">
+                            <span class="ov-value" id="ovNotifs">0</span>
+                            <span class="ov-label">Notifications Sent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Department Attendance</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="deptBars" class="dept-bars"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>At-Risk Students (Top 5)</h3>
+                            <a href="#" class="card-link" onclick="switchSection('at-risk'); return false;">View All →</a>
+                        </div>
+                        <div class="card-body">
+                            <div id="quickRisk" class="quick-risk-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== MARK ATTENDANCE SECTION ===== -->
+            <section class="dashboard-section" id="sec-attendance">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clipboard-check"></i> Mark Attendance</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="attendance-controls">
+                            <div class="control-group">
+                                <label>Date</label>
+                                <input type="date" id="attendanceDate" class="form-input">
+                            </div>
+                            <div class="control-group">
+                                <label>Department</label>
+                                <select id="attendanceDept" class="form-input">
+                                    <option value="all">All Departments</option>
+                                </select>
+                            </div>
+                            <button class="btn-action" onclick="loadAttendanceList()">
+                                <i class="fas fa-search"></i> Load Students
+                            </button>
+                        </div>
+
+                        <div class="attendance-actions" id="attendanceActions" style="display:none;">
+                            <button class="btn-sm btn-green" onclick="markAll('present')"><i class="fas fa-check"></i> Mark All Present</button>
+                            <button class="btn-sm btn-red" onclick="markAll('absent')"><i class="fas fa-times"></i> Mark All Absent</button>
+                            <button class="btn-action" onclick="saveAttendance()"><i class="fas fa-save"></i> Save Attendance</button>
+                        </div>
+
+                        <div id="attendanceList" class="attendance-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== AT-RISK SECTION ===== -->
+            <section class="dashboard-section" id="sec-at-risk">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-exclamation-triangle"></i> At-Risk Students (&lt;75% Attendance)</h3>
+                        <button class="btn-action" onclick="notifyAllAtRisk()">
+                            <i class="fas fa-bell"></i> Notify All At-Risk
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="atRiskTable" class="data-table-wrap"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ML PREDICTIONS SECTION ===== -->
+            <section class="dashboard-section" id="sec-predictions">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-brain"></i> Semester End Predictions (ML Model)</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                            Predictions are powered by a Random Forest algorithm analyzing attendance trends, streaks, and remaining semester days.
+                        </p>
+                        <div id="predictionsTable" class="data-table-wrap"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== NOTIFICATIONS SECTION ===== -->
+            <section class="dashboard-section" id="sec-notifications">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bell"></i> Send Notification</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="notif-compose">
+                            <div class="control-group">
+                                <label>Send To</label>
+                                <select id="notifTarget" class="form-input">
+                                    <option value="all-risk">All At-Risk Students (&lt;75%)</option>
+                                </select>
+                            </div>
+                            <div class="control-group full">
+                                <label>Message</label>
+                                <textarea id="notifMessage" class="form-input" rows="3" placeholder="Type your notification message..."></textarea>
+                            </div>
+                            <button class="btn-action" onclick="sendNotification()">
+                                <i class="fas fa-paper-plane"></i> Send Notification
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <h3>Sent Notifications</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="sentNotifsList" class="notif-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ALL STUDENTS SECTION ===== -->
+            <section class="dashboard-section" id="sec-all-students">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-users"></i> All Students</h3>
+                        <div class="search-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="studentSearch" placeholder="Search students..." class="search-input" oninput="renderAllStudents()">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="allStudentsTable" class="data-table-wrap"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast/Snackbar -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // ===== Auth Guard =====
+        const session = AttendIQ.Auth.requireAuth('teacher');
+        if (session) {
+            document.getElementById('userName').textContent = session.name;
+            init();
+        }
+
+        async function init() {
+            // Set today's date as default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('attendanceDate').value = today;
+
+            // Populate department dropdowns
+            const deptSelect = document.getElementById('attendanceDept');
+            AttendIQ.DEPARTMENTS.forEach(d => {
+                deptSelect.innerHTML += `<option value="${d}">${d}</option>`;
+            });
+
+            // Populate notification target dropdown
+            await populateNotifTargets();
+
+            // Load initial section
+            await refreshOverview();
+        }
+
+        // ===== Section Switching =====
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const section = item.dataset.section;
+                await switchSection(section);
+            });
+        });
+
+        async function switchSection(sectionId) {
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector(`.nav-item[data-section="${sectionId}"]`).classList.add('active');
+            document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`sec-${sectionId}`).classList.add('active');
+            document.getElementById('pageTitle').textContent =
+                document.querySelector(`.nav-item[data-section="${sectionId}"] span`).textContent;
+
+            // Refresh data for section
+            if (sectionId === 'overview') await refreshOverview();
+            else if (sectionId === 'at-risk') await renderAtRisk();
+            else if (sectionId === 'predictions') await renderPredictions();
+            else if (sectionId === 'notifications') { await populateNotifTargets(); await renderSentNotifs(); }
+            else if (sectionId === 'all-students') await renderAllStudents();
+
+            // Close mobile sidebar
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        // ===== Overview =====
+        async function refreshOverview() {
+            const stats = await AttendIQ.Attendance.getOverallStats();
+            document.getElementById('ovTotal').textContent = stats.totalStudents || 0;
+            document.getElementById('ovAvg').textContent = (stats.avgAttendance || 0) + '%';
+            document.getElementById('ovRisk').textContent = stats.atRisk || 0;
+            document.getElementById('ovNotifs').textContent = await AttendIQ.Notifications.getTotalSentCount(session.id);
+
+            // Department bars
+            const deptStats = await AttendIQ.Attendance.getDepartmentStats();
+            const deptBars = document.getElementById('deptBars');
+            if (deptStats && !deptStats.error) {
+                deptBars.innerHTML = deptStats.map(d => `
+                    <div class="dept-bar-item">
+                        <div class="dept-bar-label">
+                            <span class="dept-name">${d.department}</span>
+                            <span class="dept-pct">${d.avgAttendance}%</span>
+                        </div>
+                        <div class="dept-bar-track">
+                            <div class="dept-bar-fill ${d.avgAttendance < 75 ? 'danger' : d.avgAttendance < 85 ? 'warning' : 'good'}"
+                                 style="width: ${d.avgAttendance}%"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Quick risk list
+            const atRisk = await AttendIQ.Attendance.getAtRiskStudents();
+            const quickRisk = document.getElementById('quickRisk');
+            if (!atRisk || atRisk.length === 0) {
+                quickRisk.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>No at-risk students!</p></div>';
+            } else {
+                quickRisk.innerHTML = atRisk.slice(0, 5).map(s => `
+                    <div class="risk-item">
+                        <div class="risk-avatar">${s.name.charAt(0)}</div>
+                        <div class="risk-info">
+                            <span class="risk-name">${s.name}</span>
+                            <span class="risk-meta">${s.department} · ${s.rollNo}</span>
+                        </div>
+                        <span class="risk-pct ${s.percentage < 50 ? 'critical' : ''}">${s.percentage}%</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== ML Predictions =====
+        async function renderPredictions() {
+            const container = document.getElementById('predictionsTable');
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Running ML Model...</p></div>';
+            
+            const preds = await AttendIQ.ML.getAllPredictions();
+            if (preds.error || preds.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle text-red"></i><p>Unable to load predictions.</p></div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Current %</th><th>Probability of Meeting 75%</th><th>Prediction</th><th>Risk Level</th></tr></thead>
+                    <tbody>
+                    ${preds.map(s => {
+                        const probClass = s.probability >= 80 ? 'text-green' : s.probability >= 50 ? 'text-orange' : 'text-red';
+                        const willMeetText = s.will_meet_criteria ? '<i class="fas fa-check-circle green"></i> Will Pass' : '<i class="fas fa-times-circle red"></i> Will Fail';
+                        const riskBadge = s.risk_level === 'Safe' ? 'badge-good' : s.risk_level === 'Warning' ? 'badge-warn' : 'badge-crit';
+                        
+                        return `
+                        <tr>
+                            <td><span class="badge subtle">${s.rollNo}</span></td>
+                            <td><strong>${s.name}</strong></td>
+                            <td>${s.department}</td>
+                            <td>${s.current_attendance}%</td>
+                            <td class="${probClass}"><strong>${s.probability}%</strong></td>
+                            <td>${willMeetText}</td>
+                            <td><span class="badge ${riskBadge}">${s.risk_level}</span></td>
+                        </tr>
+                    `}).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // ===== Mark Attendance =====
+        let attendanceStudents = [];
+
+        async function loadAttendanceList() {
+            const dept = document.getElementById('attendanceDept').value;
+            const date = document.getElementById('attendanceDate').value;
+            if (!date) { showToast('Please select a date', 'error'); return; }
+
+            const stuRes = await AttendIQ.Users.getStudents(dept);
+            if (stuRes.error) return;
+            attendanceStudents = stuRes;
+
+            const existing = await AttendIQ.Attendance.getDateAttendance(date);
+            const existingMap = {};
+            if (!existing.error) {
+                existing.forEach(r => existingMap[r.studentId] = r.status);
+            }
+
+            const list = document.getElementById('attendanceList');
+            list.innerHTML = `
+                <table class="data-table">
+                    <thead><tr><th>Roll No</th><th>Name</th><th>Department</th><th>Status</th></tr></thead>
+                    <tbody>
+                    ${attendanceStudents.map(s => {
+                        const status = existingMap[s.id] || 'present';
+                        return `
+                        <tr>
+                            <td><span class="badge subtle">${s.rollNo}</span></td>
+                            <td><strong>${s.name}</strong></td>
+                            <td>${s.department}</td>
+                            <td>
+                                <div class="toggle-group" data-student-id="${s.id}">
+                                    <button class="toggle-btn present ${status === 'present' ? 'active' : ''}"
+                                            onclick="toggleStatus(this, '${s.id}', 'present')">
+                                        <i class="fas fa-check"></i> Present
+                                    </button>
+                                    <button class="toggle-btn absent ${status === 'absent' ? 'active' : ''}"
+                                            onclick="toggleStatus(this, '${s.id}', 'absent')">
+                                        <i class="fas fa-times"></i> Absent
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('')}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('attendanceActions').style.display = 'flex';
+        }
+
+        function toggleStatus(btn, studentId, status) {
+            const group = btn.closest('.toggle-group');
+            group.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function markAll(status) {
+            document.querySelectorAll('.toggle-group').forEach(g => {
+                g.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                g.querySelector(`.toggle-btn.${status}`).classList.add('active');
+            });
+        }
+
+        async function saveAttendance() {
+            const date = document.getElementById('attendanceDate').value;
+            const entries = [];
+            document.querySelectorAll('.toggle-group').forEach(g => {
+                const studentId = g.dataset.studentId;
+                const activeBtn = g.querySelector('.toggle-btn.active');
+                if (activeBtn) {
+                    const status = activeBtn.classList.contains('present') ? 'present' : 'absent';
+                    entries.push({ studentId, status });
+                }
+            });
+            const res = await AttendIQ.Attendance.markBulkAttendance(entries, date, session.id);
+            if (res.success) {
+                showToast(`Attendance saved for ${entries.length} students!`, 'success');
+            } else {
+                showToast('Failed to save attendance', 'error');
+            }
+        }
+
+        // ===== At-Risk =====
+        async function renderAtRisk() {
+            const atRisk = await AttendIQ.Attendance.getAtRiskStudents();
+            const container = document.getElementById('atRiskTable');
+
+            if (!atRisk || atRisk.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>No students below 75% attendance.</p></div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Present</th><th>Absent</th><th>Attendance</th><th>Action</th></tr></thead>
+                    <tbody>
+                    ${atRisk.map(s => `
+                        <tr>
+                            <td><span class="badge subtle">${s.rollNo}</span></td>
+                            <td><strong>${s.name}</strong></td>
+                            <td>${s.department}</td>
+                            <td class="text-green">${s.present}</td>
+                            <td class="text-red">${s.absent}</td>
+                            <td>
+                                <div class="pct-bar-inline">
+                                    <div class="pct-fill ${s.percentage < 50 ? 'critical' : 'warning'}" style="width:${s.percentage}%"></div>
+                                </div>
+                                <span class="pct-text ${s.percentage < 50 ? 'text-red' : 'text-orange'}">${s.percentage}%</span>
+                            </td>
+                            <td>
+                                <button class="btn-sm btn-primary" onclick="sendSingleNotif('${s.id}', '${s.name}')">
+                                    <i class="fas fa-bell"></i> Notify
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        async function sendSingleNotif(studentId, studentName) {
+            const msg = `Dear ${studentName}, your attendance is below 75%. Please improve your attendance to avoid academic issues. — ${session.name}`;
+            const res = await AttendIQ.Notifications.send(session.id, studentId, msg, 'warning');
+            if (res.success) {
+                showToast(`Notification sent to ${studentName}`, 'success');
+                await refreshOverview();
+            }
+        }
+
+        async function notifyAllAtRisk() {
+            const msg = `Your attendance is below 75%. Please take immediate action to improve your attendance. — ${session.name}`;
+            const res = await AttendIQ.Notifications.sendToAtRisk(session.id, msg);
+            if (res.success) {
+                showToast(`Notifications sent to ${res.count} at-risk students`, 'success');
+                await refreshOverview();
+            }
+        }
+
+        // ===== Notifications =====
+        async function populateNotifTargets() {
+            const select = document.getElementById('notifTarget');
+            const students = await AttendIQ.Users.getStudents();
+            select.innerHTML = '<option value="all-risk">All At-Risk Students (&lt;75%)</option>';
+            if (!students.error) {
+                students.forEach(s => {
+                    select.innerHTML += `<option value="${s.id}">${s.name} (${s.rollNo})</option>`;
+                });
+            }
+        }
+
+        async function sendNotification() {
+            const target = document.getElementById('notifTarget').value;
+            const message = document.getElementById('notifMessage').value.trim();
+            if (!message) { showToast('Please enter a message', 'error'); return; }
+
+            if (target === 'all-risk') {
+                const res = await AttendIQ.Notifications.sendToAtRisk(session.id, message);
+                if (res.success) showToast(`Sent to ${res.count} at-risk students`, 'success');
+            } else {
+                const res = await AttendIQ.Notifications.send(session.id, target, message, 'warning');
+                if (res.success) showToast(`Notification sent`, 'success');
+            }
+
+            document.getElementById('notifMessage').value = '';
+            await renderSentNotifs();
+            await refreshOverview();
+        }
+
+        async function renderSentNotifs() {
+            const sent = await AttendIQ.Notifications.getSentByUser(session.id);
+            const container = document.getElementById('sentNotifsList');
+
+            if (!sent || sent.error || sent.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-paper-plane"></i><p>No notifications sent yet.</p></div>';
+                return;
+            }
+
+            container.innerHTML = sent.slice(0, 20).map(n => {
+                const date = new Date(n.createdAt);
+                return `
+                    <div class="notif-item sent">
+                        <div class="notif-icon"><i class="fas fa-paper-plane"></i></div>
+                        <div class="notif-body">
+                            <div class="notif-to">To: <strong>${n.toName || 'Unknown'}</strong></div>
+                            <div class="notif-msg">${n.message}</div>
+                            <div class="notif-time">${date.toLocaleDateString()} ${date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== All Students =====
+        async function renderAllStudents() {
+            const search = document.getElementById('studentSearch').value.toLowerCase();
+            let allStats = await AttendIQ.Attendance.getAllStudentStats();
+            if (allStats.error) return;
+            
+            if (search) {
+                allStats = allStats.filter(s =>
+                    s.name.toLowerCase().includes(search) ||
+                    s.rollNo.toLowerCase().includes(search) ||
+                    s.department.toLowerCase().includes(search)
+                );
+            }
+
+            const container = document.getElementById('allStudentsTable');
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Present</th><th>Absent</th><th>Total</th><th>Attendance</th></tr></thead>
+                    <tbody>
+                    ${allStats.map(s => `
+                        <tr>
+                            <td><span class="badge subtle">${s.rollNo}</span></td>
+                            <td><strong>${s.name}</strong></td>
+                            <td>${s.department}</td>
+                            <td class="text-green">${s.present}</td>
+                            <td class="text-red">${s.absent}</td>
+                            <td>${s.total}</td>
+                            <td>
+                                <div class="pct-bar-inline">
+                                    <div class="pct-fill ${s.percentage < 50 ? 'critical' : s.percentage < 75 ? 'warning' : 'good'}"
+                                         style="width:${s.percentage}%"></div>
+                                </div>
+                                <span class="pct-text ${s.percentage < 75 ? 'text-red' : 'text-green'}">${s.percentage}%</span>
+                            </td>
+                        </tr>
+                    `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // ===== Sidebar Toggle (Mobile) =====
+        document.getElementById('sidebarToggle').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        // ===== Toast =====
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : 'info-circle'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+    </script>
+</body>
+</html>
